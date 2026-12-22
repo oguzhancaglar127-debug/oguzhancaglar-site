@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oguzhancaglar.io/sitemap.xml
