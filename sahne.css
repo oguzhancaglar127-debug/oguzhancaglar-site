@@ -25,8 +25,8 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
 .cubuk { display: flex; align-items: center; gap: 28px; padding: 18px 3.5vw; position: relative; z-index: 5; font-weight: 650; font-size: 17px; }
 .cubuk a { text-decoration: none; } .cubuk nav { display: flex; gap: 6px; } .cubuk .sag { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .cubuk nav a, .cubuk button { padding: 9px 14px; border-radius: 12px; transition: background .2s, color .2s; display: inline-flex; align-items: center; gap: .35em; }
-[data-dunya=ev] .cubuk .ev { display: none; }
-@media (min-aspect-ratio: 85/100) { [data-dunya=ev] .cubuk nav { margin-left: -14px; } .sahneli .tanit { position: absolute; left: 3.5vw; bottom: 3.2vh; margin: 0; max-width: none; } } .cubuk .dil b { font-weight: 800; } .cubuk .dil span { opacity: .62; }
+[data-dunya=ev] .cubuk .ev, .sahneli[data-dunya=ev] .cubuk nav { display: none; } /* ana ekranda adlar nesnelerin üstünde yazar */
+@media (min-aspect-ratio: 85/100) { .sahneli .tanit { position: absolute; left: 3.5vw; top: 27px; margin: 0; max-width: none; font-size: 17px; } } .cubuk .dil b { font-weight: 800; } .cubuk .dil span { opacity: .62; }
 @media (hover: hover) { .cubuk nav a:hover, .cubuk button:hover { background: color-mix(in srgb, var(--yazi) 14%, transparent); } }
 .cubuk nav a[aria-current] { background: var(--yazi); color: var(--zemin-renk, #fff); }
 [data-dunya=ev] { --zemin-renk: var(--ev); } [data-dunya=bavul] { --zemin-renk: var(--bavul); } [data-dunya=horavon] { --zemin-renk: var(--horavon); } [data-dunya=pixagor] { --zemin-renk: var(--pixagor); } [data-dunya=viraj] { --zemin-renk: var(--viraj); }
@@ -86,8 +86,8 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
   .cubuk { padding: 10px 16px; gap: 8px; font-size: 16px; } .cubuk .sag { gap: 0; } .cubuk button { padding: 10px 9px; } 
   .sahneli .cubuk nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); background: #1c2744; color: #fffdf6; border-radius: 18px; padding: 5px; justify-content: space-between; } html[data-dunya=horavon].sahneli .cubuk nav { background: #fff3dc; color: #0a1330; }
   .sahneli .cubuk nav { gap: 0; } .sahneli .cubuk nav a { flex: auto; justify-content: center; padding: 12px 4px; border-radius: 13px; font-size: 15px; white-space: nowrap; } .sahneli .cubuk nav a[aria-current] { background: var(--zemin-renk); color: #1c2744; } html[data-dunya=horavon].sahneli .cubuk nav a[aria-current] { color: #fff3dc; }
-  .sahneli .giris { padding: 62px 16px 0; } .tanit { margin-top: 0; font-size: 16px; max-width: 21em; }
-  .kunye { padding: 7px 12px 7px 27px; } .kunye::before { left: 10px; width: 9px; height: 9px; margin-top: -4.5px; } .kunye b { font-size: 16px; } .kunye span { font-size: 13px; }
+  .sahneli .giris { padding: 62px 16px 0; } .tanit { margin-top: 0; font-size: 16px; max-width: 21em; text-wrap: balance; }
+  .kunye { padding: 7px 12px 7px 27px; } .kunye::before { left: 10px; width: 9px; height: 9px; margin-top: -4.5px; } .kunye b { font-size: 16px; } .kunye span { display: none; }
   .sahneli .pano { left: 16px; right: 16px; width: auto; top: 64px; bottom: calc(84px + env(safe-area-inset-bottom)); translate: 0 -20px; display: flex; flex-direction: column; } .pano p { font-size: 16px; max-width: none; } .pano .ipucu { margin-top: .5em; font-size: 17px; } .pano .dugmeler { margin-top: auto; font-size: 16px; gap: 10px 16px; }
   .z-viraj { --gunes: 50% 46%; } .z-viraj::before { height: 25vh; } .z-viraj::after { height: 15vh; } .z-horavon { --ay: 17% 36%; } .z-horavon::before { height: 26vh; }
   #bavul > p:not(.ipucu) { display: none; } #pixagor .videolar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -100,7 +100,7 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
 /* yatay telefon ve kısa pencere */
 @media (min-aspect-ratio: 85/100) and (max-height: 560px) {
   .cubuk { padding: 8px 3.5vw; font-size: 15px; gap: 14px; } .cubuk nav a, .cubuk button { padding: 7px 11px; } .cubuk .ev { display: none; } .cubuk nav { margin-left: -11px; }
-  .sahneli .giris { padding-top: 50px; } .sahneli .tanit { font-size: 14px; bottom: 8px; }
+  .sahneli .giris { padding-top: 50px; } .sahneli .tanit { font-size: 14px; top: 16px; }
   .kunye { padding: 5px 11px 5px 25px; } .kunye::before { left: 9px; width: 9px; height: 9px; margin-top: -4.5px; } .kunye b { font-size: 15px; } .kunye span { display: none; }
   .sahneli .pano { bottom: 14px; width: 33vw; } .pano h2, #pixagor h2, #horavon h2 { font-size: 34px; } .pano p { font-size: 14px; line-height: 1.35; } .pano .ipucu { margin-top: .6em; } .dugmeler { font-size: 14px; gap: 8px 14px; margin-top: .7em; } .dugmeler > .ana, .yakinda { padding: 9px 14px; border-radius: 11px; }
   #pixagor .videolar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
