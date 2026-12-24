@@ -1,10 +1,11 @@
 /* Ana sayfa: 3B oyuncak sahnesi. Diğer sayfalar stil.css kullanır. */
 @font-face { font-family: 'Mona'; src: url(font/mona.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF, U+FFFD; }
 @font-face { font-family: 'Mona'; src: url(font/mona-ext.woff2) format('woff2'); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0; }
-:root { --yazi: #1c2744; --kagit: #fffdf6; --vurgu: #e8321a; --ev: #ffc22e; --bavul: #8fd6f7; --horavon: #0a1330; --pixagor: #ffb0c4; --zemin-renk: var(--ev); }
+:root { --yazi: #1c2744; --kagit: #fffdf6; --vurgu: #e8321a; --ev: #ffc22e; --bavul: #8fd6f7; --horavon: #0a1330; --pixagor: #ffb0c4; --viraj: #ff8a4c; --zemin-renk: var(--ev); }
 * { box-sizing: border-box; margin: 0; }
 html { background: var(--ev); color: var(--yazi); font: 500 18px/1.45 'Mona', system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 html[data-dunya=horavon] { --yazi: #fff3dc; --kagit: #14204a; --vurgu: #e2b258; }
+html[data-dunya=viraj] { --vurgu: #7a0f00; }
 a { color: inherit; } button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--yazi); outline-offset: 3px; border-radius: 6px; }
 svg { width: 1.15em; height: 1.15em; fill: currentColor; } svg[fill=none] { fill: none; }
@@ -28,7 +29,7 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
 @media (min-aspect-ratio: 85/100) { [data-dunya=ev] .cubuk nav { margin-left: -14px; } .sahneli .tanit { position: absolute; left: 3.5vw; bottom: 3.2vh; margin: 0; max-width: none; } } .cubuk .dil b { font-weight: 800; } .cubuk .dil span { opacity: .62; }
 @media (hover: hover) { .cubuk nav a:hover, .cubuk button:hover { background: color-mix(in srgb, var(--yazi) 14%, transparent); } }
 .cubuk nav a[aria-current] { background: var(--yazi); color: var(--zemin-renk, #fff); }
-[data-dunya=ev] { --zemin-renk: var(--ev); } [data-dunya=bavul] { --zemin-renk: var(--bavul); } [data-dunya=horavon] { --zemin-renk: var(--horavon); } [data-dunya=pixagor] { --zemin-renk: var(--pixagor); }
+[data-dunya=ev] { --zemin-renk: var(--ev); } [data-dunya=bavul] { --zemin-renk: var(--bavul); } [data-dunya=horavon] { --zemin-renk: var(--horavon); } [data-dunya=pixagor] { --zemin-renk: var(--pixagor); } [data-dunya=viraj] { --zemin-renk: var(--viraj); }
 #ses svg { width: 24px; height: 24px; } #ses[aria-pressed=false] .dalga, #ses[aria-pressed=true] .carpi { display: none; }
 
 /* sahne */
@@ -40,6 +41,10 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
 .z-ev { background: var(--ev); } .z-bavul { background: var(--bavul); } .z-pixagor { background: var(--pixagor); }
 .z-horavon { background: radial-gradient(circle at var(--ay, 93% 19%), #fff6dc 0 3.4vmax, rgba(255, 240, 205, .28) 3.5vmax, transparent 13vmax), radial-gradient(62vmax 52vmax at 62% 48%, #2b4aa0, transparent 76%), var(--horavon); }
 .z-horavon::before, .z-horavon::after { content: ''; position: absolute; left: -6vw; right: -6vw; bottom: 0; height: 30vh; background: linear-gradient(#28449a, #142559); -webkit-mask: url(img/siluet.webp) 0 100% / auto 100% repeat-x; mask: url(img/siluet.webp) 0 100% / auto 100% repeat-x; }
+.z-viraj { background: radial-gradient(circle at var(--gunes, 67% 42%), #fff6dd 0 15vmax, rgba(255, 246, 221, .34) 15.1vmax, transparent 40vmax), linear-gradient(#ff8a4c, #ffb65f 60%, #ffd489); }
+.z-viraj::before, .z-viraj::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; } /* gün batımında iki sıra dağ */
+.z-viraj::before { height: 46vh; background: #f0733d; clip-path: polygon(0 52%, 9% 30%, 16% 42%, 27% 12%, 36% 36%, 45% 24%, 55% 48%, 66% 20%, 74% 38%, 86% 8%, 94% 28%, 100% 18%, 100% 100%, 0 100%); }
+.z-viraj::after { height: 30vh; background: #ff9a55; clip-path: polygon(0 40%, 14% 18%, 26% 44%, 40% 22%, 52% 46%, 68% 14%, 80% 40%, 92% 20%, 100% 36%, 100% 100%, 0 100%); }
 .z-horavon::after { height: 17vh; background: linear-gradient(#142559, #0a1330); -webkit-mask-position: 62vh 100%; mask-position: 62vh 100%; }
 .sahneli .giris { position: fixed; inset: 0; z-index: 1; padding: 76px 3.5vw 0; pointer-events: none; transition: opacity .35s, translate .5s cubic-bezier(.5, 0, .2, 1); }
 .sahneli:not([data-dunya=ev]) .giris { opacity: 0; translate: 0 -40px; visibility: hidden; transition: opacity .35s, translate .5s, visibility 0s .5s; }
@@ -57,13 +62,16 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
 
 /* panolar */
 .sahneli .pano { position: fixed; z-index: 3; left: 3.5vw; bottom: 6.5vh; width: min(31vw, 480px); pointer-events: none; visibility: hidden; opacity: 0; translate: -36px 0; transition: opacity .25s, translate .25s, visibility 0s .25s; }
-[data-dunya=bavul] #bavul, [data-dunya=horavon] #horavon, [data-dunya=pixagor] #pixagor { visibility: visible; opacity: 1; translate: 0; transition: opacity .5s .45s, translate .7s .45s cubic-bezier(.2, .9, .3, 1); }
+[data-dunya=bavul] #bavul, [data-dunya=horavon] #horavon, [data-dunya=pixagor] #pixagor, [data-dunya=viraj] #viraj { visibility: visible; opacity: 1; translate: 0; transition: opacity .5s .45s, translate .7s .45s cubic-bezier(.2, .9, .3, 1); }
 .pano h2 { font-size: clamp(52px, 7.6vw, 124px); margin-bottom: .22em; } #horavon h2 { font-size: clamp(42px, 5.6vw, 90px); } #pixagor h2 { font-size: clamp(44px, 5.1vw, 90px); white-space: nowrap; }
 .pano p { font-size: clamp(17px, 1.35vw, 21px); max-width: 26em; text-wrap: pretty; }
 .pano .ipucu { font-weight: 700; margin-top: 1.1em; min-height: 2.9em; } .ipucu b { font-weight: 850; color: var(--vurgu); }
 .dugmeler { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 1.3em; pointer-events: auto; font-weight: 650; font-size: 17px; }
 .dugmeler > a, .dugmeler > button { padding: 0; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; } .dugmeler > .ana, .yakinda { text-decoration: none; background: var(--yazi); color: var(--zemin-renk); padding: 14px 22px; border-radius: 14px; display: inline-flex; align-items: center; gap: .5em; font-weight: 750; transition: scale .2s; }
 .dugmeler > .ana:hover { scale: 1.04; } .yakinda { background: none; color: inherit; box-shadow: inset 0 0 0 2px var(--vurgu); }
+/* Altın Viraj klavye ister: faresi olmayan cihazda oyna düğmesi yerine bilgi çıkar */
+@media (any-pointer: fine) { .telefonda { display: none !important; } }
+@media not all and (any-pointer: fine) { .masada { display: none !important; } }
 #birdaha { display: none; } .b-bitti #birdaha { display: inline; }
 #pixagor .videolar { display: grid; gap: 10px; margin-top: 1.3em; pointer-events: auto; } .sahneli #pixagor .videolar img { display: none; }
 #pixagor .videolar a { font-weight: 700; font-size: 17px; line-height: 1.3; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); } #pixagor .videolar a:hover { text-decoration-color: currentColor; }
@@ -77,17 +85,18 @@ html:not(.sahneli) .logo svg g { stroke: currentColor; }
   html { font-size: 17px; }
   .cubuk { padding: 10px 16px; gap: 8px; font-size: 16px; } .cubuk .sag { gap: 0; } .cubuk button { padding: 10px 9px; } 
   .sahneli .cubuk nav { position: fixed; left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); background: #1c2744; color: #fffdf6; border-radius: 18px; padding: 5px; justify-content: space-between; } html[data-dunya=horavon].sahneli .cubuk nav { background: #fff3dc; color: #0a1330; }
-  .sahneli .cubuk nav a { flex: 1; justify-content: center; padding: 12px 4px; border-radius: 13px; } .sahneli .cubuk nav a[aria-current] { background: var(--zemin-renk); color: #1c2744; } html[data-dunya=horavon].sahneli .cubuk nav a[aria-current] { color: #fff3dc; }
+  .sahneli .cubuk nav { gap: 0; } .sahneli .cubuk nav a { flex: auto; justify-content: center; padding: 12px 4px; border-radius: 13px; font-size: 15px; white-space: nowrap; } .sahneli .cubuk nav a[aria-current] { background: var(--zemin-renk); color: #1c2744; } html[data-dunya=horavon].sahneli .cubuk nav a[aria-current] { color: #fff3dc; }
   .sahneli .giris { padding: 62px 16px 0; } .tanit { margin-top: 0; font-size: 16px; max-width: 21em; }
   .kunye { padding: 7px 12px 7px 27px; } .kunye::before { left: 10px; width: 9px; height: 9px; margin-top: -4.5px; } .kunye b { font-size: 16px; } .kunye span { font-size: 13px; }
   .sahneli .pano { left: 16px; right: 16px; width: auto; top: 64px; bottom: calc(84px + env(safe-area-inset-bottom)); translate: 0 -20px; display: flex; flex-direction: column; } .pano p { font-size: 16px; max-width: none; } .pano .ipucu { margin-top: .5em; font-size: 17px; } .pano .dugmeler { margin-top: auto; font-size: 16px; gap: 10px 16px; }
-  .z-horavon { --ay: 17% 36%; } .z-horavon::before { height: 26vh; }
+  .z-viraj { --gunes: 50% 46%; } .z-viraj::before { height: 25vh; } .z-viraj::after { height: 15vh; } .z-horavon { --ay: 17% 36%; } .z-horavon::before { height: 26vh; }
   #bavul > p:not(.ipucu) { display: none; } #pixagor .videolar { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .dugmeler > .ana, .yakinda { padding: 11px 18px; } .sahneli .pano .dugmeler { gap: 8px 16px; }
   .pano h2 { font-size: 46px; } #horavon h2 { font-size: 38px; } #pixagor h2 { font-size: 44px; }
 
 }
 @media (max-aspect-ratio: 85/100) and (min-width: 600px) { html { font-size: 20px; } .tanit, .pano p, .pano .ipucu, .pano .dugmeler { font-size: 20px; } .pano h2, #pixagor h2 { font-size: 72px; } #horavon h2 { font-size: 60px; } .sahneli .tanit { max-width: 40vw; font-size: clamp(16px, 2.5vw, 20px); line-height: 1.32; } }
+@media (max-aspect-ratio: 85/100) and (max-height: 720px) { #viraj > p:not(.ipucu) { display: none; } }
 /* yatay telefon ve kısa pencere */
 @media (min-aspect-ratio: 85/100) and (max-height: 560px) {
   .cubuk { padding: 8px 3.5vw; font-size: 15px; gap: 14px; } .cubuk nav a, .cubuk button { padding: 7px 11px; } .cubuk .ev { display: none; } .cubuk nav { margin-left: -11px; }

@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://oguzhancaglar.io/">
 <meta property="og:image" content="https://oguzhancaglar.io/img/paylas.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="sahne.css?v=64acabdd">
+<link rel="icon" type="image/png" href="favicon.png?v=a6086735">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=63d73436">
+<link rel="stylesheet" href="sahne.css?v=c50a0110">
 </head>
 <body>
 <div id="zeminler" aria-hidden="true"></div>
@@ -25,6 +25,7 @@
     <a href="#bavul" data-git="bavul">Bavul</a>
     <a href="#horavon" data-git="horavon">HORAVON</a>
     <a href="#pixagor" data-git="pixagor">Pixagor</a>
+    <a href="#viraj" data-git="viraj">Altın Viraj</a>
   </nav>
   <div class="sag">
     <button id="yazbana" type="button" popovertarget="iletisim" data-en="Write to me">Bana yaz</button>
@@ -42,6 +43,7 @@
   <a class="kunye" href="#bavul" data-git="bavul"><b>Bavul</b><span data-en="game, on the App Store">oyun, App Store'da</span></a>
   <a class="kunye" href="#horavon" data-git="horavon"><b>HORAVON</b><span data-en="game, coming soon">oyun, çok yakında</span></a>
   <a class="kunye" href="#pixagor" data-git="pixagor"><b>Pixagor AI</b><span data-en="my YouTube channel">YouTube kanalım</span></a>
+  <a class="kunye" href="#viraj" data-git="viraj"><b>Altın Viraj</b><span class="masada" data-en="racing game, play in your browser">yarış oyunu, tarayıcıda oyna</span><span class="telefonda" data-en="racing game">yarış oyunu</span></a>
 </nav>
 
 <section class="pano" id="bavul">
@@ -72,6 +74,17 @@
   <div class="videolar"><a href="https://www.youtube.com/watch?v=_tO2omp5JgQ" target="_blank" rel="noopener"><img src="img/video-tO2omp5JgQ.webp" alt="" width="960" height="540"><span>OpenAI Ajanları Düğün Yaptı, Gemini’de Sohbet Başlıkları Sızdı</span></a><a href="https://www.youtube.com/watch?v=ayKQQE7J3ds" target="_blank" rel="noopener"><img src="img/video-ayKQQE7J3ds.webp" alt="" width="960" height="540"><span>Claude Aboneliğimi Neden İptal Ettim? | #DeClaude Boykotu</span></a></div>
   <div class="dugmeler"><a class="ana" href="https://www.youtube.com/@pixagorai" target="_blank" rel="noopener" data-en="Watch on YouTube">YouTube'da izle</a></div>
 </section>
+<section class="pano" id="viraj">
+  <h2>Altın Viraj</h2>
+  <p class="masada" data-en="Send an invite code and race your friends, or take on eleven rivals alone. Written by Claude, tested by Pixagor AI. Nothing to download.">Davet kodunu gönder, arkadaşlarınla yarış. Ya da 11 rakibe karşı tek başına sür. Kodunu Claude yazdı, Pixagor AI denedi. İndirmek yok.</p>
+  <p class="telefonda" data-en="Send an invite code and race your friends. Written by Claude, tested by Pixagor AI. You play it on a computer, with a keyboard.">Davet kodunu gönder, arkadaşlarınla yarış. Kodunu Claude yazdı, Pixagor AI denedi. Bilgisayarda, klavyeyle oynanır.</p>
+  <p class="ipucu" data-en="&lt;b&gt;Tap the car&lt;/b&gt; and it drifts."><b>Arabaya dokun</b>, drift atsın.</p>
+  <div class="dugmeler">
+    <a class="ana masada" href="altin-viraj/" data-en="Play now">Hemen oyna</a>
+    <button class="ana telefonda" id="gonder" type="button" data-en="Send it to your computer">Bilgisayarına gönder</button>
+    <a href="https://github.com/oguzhancaglar127-debug/altin-viraj" target="_blank" rel="noopener" data-en="Source code">Kaynak kodu</a>
+  </div>
+</section>
 
 <section id="iletisim" popover>
   <p data-en="A problem in a game, an idea or a business offer? They all reach me at the same address.">Oyunlarda bir sorun mu var, bir fikrin mi, yoksa bir iş teklifin mi? Hepsi aynı adrese gelir.</p>
@@ -79,7 +92,8 @@
   <button id="kopyala" type="button" data-en="Copy the address">Adresi kopyala</button>
 </section>
 </main>
-<script>document.getElementById('kopyala').onclick=function(){var b=this;navigator.clipboard.writeText('oguzhancaglarc@gmail.com').then(function(){var e=b.innerHTML;b.textContent=document.documentElement.lang==='en'?'Copied':'Kopyalandı';setTimeout(function(){b.innerHTML=e},1600)})}</script>
-<script src="site.js"></script><script src="sahne/sahne.js?v=87e6462c"></script>
+<script>document.getElementById('kopyala').onclick=function(){var b=this;navigator.clipboard.writeText('oguzhancaglarc@gmail.com').then(function(){var e=b.innerHTML;b.textContent=document.documentElement.lang==='en'?'Copied':'Kopyalandı';setTimeout(function(){b.innerHTML=e},1600)})}
+document.getElementById('gonder').onclick=function(){var b=this,u=new URL('altin-viraj/',location.href).href;if(navigator.share){navigator.share({title:'Altın Viraj',url:u}).catch(function(){});return}navigator.clipboard.writeText(u).then(function(){var e=b.innerHTML;b.textContent=document.documentElement.lang==='en'?'Link copied':'Link kopyalandı';setTimeout(function(){b.innerHTML=e},1600)}).catch(function(){prompt('Link:',u)})}</script>
+<script src="site.js"></script><script src="sahne/sahne.js?v=647f9da4"></script>
 </body>
 </html>
